@@ -1,7 +1,7 @@
 DIAGRAMS_PUML = $(shell ls -1 *puml)
 DIAGRAMS_PNG  = $(DIAGRAMS_PUML:%.puml=%.png)
 
-all: $(DIAGRAMS_PNG)
+all: $(DIAGRAMS_PNG) width
 
 %.png: %.puml
 	plantuml $<

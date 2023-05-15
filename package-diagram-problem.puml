@@ -1,6 +1,11 @@
 @startuml
+
+'remote version
 '!include https://raw.github.com/rocher/AdaML/master/AdaML.puml
+
+'local version
 !include ../../AdaML/AdaML.puml
+
 scale 2.0
 
 begin_interface("Project_Euler.CLI.Problems.Problem_Interface", "limited")

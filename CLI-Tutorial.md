@@ -56,25 +56,12 @@ From the package diagram in Figure-1:
    <br>
 </p>
 
-With this design in mind, implementing a solution for a Project Euler problem in Alice using the CLI interface consist in giving an implementation that is compliant with the interface `Problem_Interface`.
-
-## Starting to Code
-
-Considering the smallest specification to implement, a Problem must be as shown
-in Figure-2.
-
-<p align="center">
-   <br>
-   <img src="package-diagram-problem.png" width="63.53%"/>
-   <br>
-   <small><b>Figure-2</b>&nbsp; <i>Package diagram of Problem_Type</i></small>
-   <br>
-</p>
-
-Package diagram in Figure-1 translates into Ada as (except minor details not
-show)
+Package diagram in Figure-1 translates into Ada as:
 
 ```ada
+   with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+   with Parse_Args;            use Parse_Args;
+
    package Project_Euler.CLI.Problems is
 
       type Problem_Interface is limited interface;
@@ -95,8 +82,30 @@ show)
 
    end Project_Euler.CLI.Problems;
 ```
+<p align="center"><small><b>Listing-1</b>&nbsp; <i>project_euler-cli-problems.ads</i></small></p>
 
-Your package should be, approximately:
+With this design in mind, implementing a solution for a Project Euler problem in Alice using the CLI interface consist in giving an implementation that is compliant with the interface `Problem_Interface`.
+
+## Starting to Code
+
+For now, we won't consider procedures to work with additional options,
+`Configure_Options` and `Parse_Options`. Just mention that you can make your
+algorithm behave depending on arguments that users set at program startup. These
+can be flags, integer values or whatever option you need.
+
+Considering the smallest specification to implement, a `Problem_Type` must be as
+shown in Figure-2.
+
+<p align="center">
+   <br>
+   <img src="package-diagram-problem.png" width="63.53%"/>
+   <br>
+   <small><b>Figure-2</b>&nbsp; <i>Package diagram of Problem_Type</i></small>
+   <br>
+</p>
+
+
+Your package translated into Ada should be, approximately:
 
 ```ada
    with Ada.Strings.Unbounded;      use Ada.Strings.Unbounded;
@@ -118,6 +127,7 @@ Your package should be, approximately:
 
    end Problem_0001;
 ```
+<p align="center"><small><b>Listing-2</b>&nbsp; <i>problem_0001.ads</i></small></p>
 
 ---
 ¹Aka *classes* in other OOP programming languages, like C++ or Java.
