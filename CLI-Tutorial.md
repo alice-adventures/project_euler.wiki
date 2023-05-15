@@ -104,7 +104,7 @@ shown in Figure-2.
    <br><br>
 </p>
 
-Your package translated into Ada should be, approximately:
+Your package specification translated into Ada should be, approximately:
 
 ```ada
    with Ada.Strings.Unbounded;      use Ada.Strings.Unbounded;
@@ -122,11 +122,42 @@ Your package translated into Ada should be, approximately:
       overriding function Brief (Problem : Problem_Type) return String is
          ("Find the sum of all multiples of 3 or 5 below 1000.");
 
-      overriding function Answer
+      overriding function Answer (Problem : Problem_Type;
+                                  Notes   : in out Unbounded_String)
+                          return String is abstract;
 
    end Problem_0001;
 ```
 <p align="center"><b>Listing-2</b>&nbsp; <i>problem_0001.ads</i><br><br></p>
+
+And the package body:
+
+```ada
+   package body Problem_0001 is
+
+      overriding function Answer (Problem : Problem_Type;
+                                  Notes   : in out Unbounded_String)
+                          return String
+      is
+         Number      : Natural := 3;
+         Σ_Multiples : Natural := 0;
+      begin
+
+         loop
+            if Number mod 3 = 0 or else Number mod 5 = 0 then
+               Σ_Multiples := @ + Number;
+            end if;
+
+            exit when Number = 1_000;
+            Number := @ + 1;
+         end loop;
+
+         return Σ_Multiples'Image;
+      end Answer;
+
+   end Problem_0001;
+```
+<p align="center"><b>Listing-3</b>&nbsp; <i>problem_0001.adb</i><br><br></p>
 
 ---
 ¹Aka *classes* in other OOP programming languages, like C++ or Java.
