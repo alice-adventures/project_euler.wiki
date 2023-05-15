@@ -29,10 +29,27 @@ design principles in their Ada programs.
 
 ## Overall Design of Project Euler
 
-This is package diagram
+From package diagram in Figure-1 we get the following concepts:
+
+  * The interface `Problem_Interface` contains the specification of subprograms
+    (procedures and functions) to implement.
+
+  * Ada interfaces do not provide any implementations, so functions are abstract
+    and procedures can be either abstract or null.
+
+  * Subprograms in cursive face are abstract, e.g. `Number : Natural` is an
+    abstract function called `Number` that returns a `Natural` number. It is
+    mandatory that types implementing thin interface provide an implementation
+    of the function.
+
+   * Subprograms in regular face are not abstract: they are procedures with a
+     null implementation, e.g. `Configure_Options`. Types implementing this
+     interface can optionally provide an implementation.
 
 <p align="center">
-   <img src="package-diagram-cli.png" width="85%"/>
+   <img src="package-diagram-cli.png" width="90%"/>
+   <br>
+   <small><b>Figure-1</b>&nbsp; Package diagram of Project_Euler</i></small>
 </p>
 
 Translates to
