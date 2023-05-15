@@ -52,8 +52,8 @@ From the package diagram in Figure-1:
    <br>
    <img src="package-diagram-cli.png" width="90%"/>
    <br>
-   <small><b>Figure-1</b>&nbsp; <i>Package diagram of Project_Euler</i></small>
-   <br>
+   <b>Figure-1</b>&nbsp; <i>Package diagram of Project_Euler</i>
+   <br><br>
 </p>
 
 Package diagram in Figure-1 translates into Ada as:
@@ -82,7 +82,7 @@ Package diagram in Figure-1 translates into Ada as:
 
    end Project_Euler.CLI.Problems;
 ```
-<p align="center"><small><b>Listing-1</b>&nbsp; <i>project_euler-cli-problems.ads</i></small></p>
+<p align="center"><b>Listing-1</b>&nbsp; <i>project_euler-cli-problems.ads</i></p>
 
 With this design in mind, implementing a solution for a Project Euler problem in Alice using the CLI interface consist in giving an implementation that is compliant with the interface `Problem_Interface`.
 
@@ -100,10 +100,9 @@ shown in Figure-2.
    <br>
    <img src="package-diagram-problem.png" width="63.53%"/>
    <br>
-   <small><b>Figure-2</b>&nbsp; <i>Package diagram of Problem_Type</i></small>
-   <br>
+   <b>Figure-2</b>&nbsp; <i>Package diagram of Problem_Type</i>
+   <br><br>
 </p>
-
 
 Your package translated into Ada should be, approximately:
 
@@ -127,7 +126,7 @@ Your package translated into Ada should be, approximately:
 
    end Problem_0001;
 ```
-<p align="center"><small><b>Listing-2</b>&nbsp; <i>problem_0001.ads</i></small></p>
+<p align="center"><b>Listing-2</b>&nbsp; <i>problem_0001.ads</i></p>
 
 ---
 ¹Aka *classes* in other OOP programming languages, like C++ or Java.
