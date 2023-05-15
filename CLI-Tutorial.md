@@ -47,6 +47,7 @@ From package diagram in Figure-1 we get the following concepts:
      interface can optionally provide an implementation.
 
 <p align="center">
+   <br>
    <img src="package-diagram-cli.png" width="90%"/>
    <br>
    <small><b>Figure-1</b>&nbsp; <i>Package diagram of Project_Euler</i></small>
