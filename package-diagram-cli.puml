@@ -1,0 +1,48 @@
+@startuml
+!include https://raw.github.com/rocher/AdaML/master/AdaML.puml
+scale 1200 width
+
+begin_package_spec("Project_Euler")
+  begin_package_spec("CLI")
+    begin_package_spec("Problems")
+      interface("Problem_Interface")
+      begin_interface("Problem_Interface", "limited")
+        function("Number", "", "Natural", "abstract")
+        function("Title", "", "String", "abstract")
+        function("Brief", "", "String", "abstract")
+        procedure("Configure_Options", "Parser : in out Argument_Parser")
+        procedure("Parse_Options", "Parser : Argument_Parser")
+        function("Answer", "Notes : in out Unbounded_String", "String", "abstract")
+      end()
+    end()
+  end()
+  begin_package_spec("GUI")
+    begin_package_spec("Problems")
+      task("Problem_Task")
+    end()
+  end()
+end()
+
+begin_package_spec("Problem_0001")
+  type_new("Problem_Interface", "Problem_Type", "", "implements")
+end()
+note("left of Problem_Type", "Your algorithm\nimplemented here,in\nthe Answer function")
+
+begin_package_spec("Parse_Args")
+  type("Argument_Parser")
+end()
+
+begin_package_spec("Ada")
+  begin_package_spec("Strings")
+    begin_package_spec("Unbounded")
+      type("Unbounded_String")
+    end()
+  end()
+end()
+
+depends("Problem_Interface", "Argument_Parser")
+depends("Problem_Interface", "Unbounded_String")
+
+left_right("Problem_Type", "Argument_Parser", "Unbounded_String")
+
+@enduml
