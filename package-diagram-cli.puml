@@ -1,11 +1,11 @@
 @startuml
-!include https://raw.github.com/rocher/AdaML/master/AdaML.puml
-scale 1200 width
+'!include https://raw.github.com/rocher/AdaML/master/AdaML.puml
+!include ../../AdaML/AdaML.puml
+scale 2.0
 
 begin_package_spec("Project_Euler")
   begin_package_spec("CLI")
     begin_package_spec("Problems")
-      interface("Problem_Interface")
       begin_interface("Problem_Interface", "limited")
         function("Number", "", "Natural", "abstract")
         function("Title", "", "String", "abstract")
@@ -18,7 +18,7 @@ begin_package_spec("Project_Euler")
   end()
   begin_package_spec("GUI")
     begin_package_spec("Problems")
-      task("Problem_Task")
+      task("Problem_Task", "interface")
     end()
   end()
 end()

@@ -1,0 +1,29 @@
+@startuml
+'!include https://raw.github.com/rocher/AdaML/master/AdaML.puml
+!include ../../AdaML/AdaML.puml
+scale 2.0
+
+begin_interface("Project_Euler.CLI.Problems.Problem_Interface", "limited")
+  function("Number", "", "Natural", "abstract")
+  function("Title", "", "String", "abstract")
+  function("Brief", "", "String", "abstract")
+  procedure("Configure_Options", "Parser : in out Argument_Parser")
+  procedure("Parse_Options", "Parser : Argument_Parser")
+  function("Answer", "Notes : in out Unbounded_String", "String", "abstract")
+end()
+
+begin_type_new("Problem_Interface", "Problem_0001.Problem_Type", "", "implements")
+  function("Number", "", "Natural")
+  function("Title", "", "String")
+  function("Brief", "", "String")
+  function("Answer", "Notes : in out Unbounded_String", "String")
+end()
+
+type("Ada.Strings.Unbounded_String")
+
+depends("Problem_Interface", "Unbounded_String")
+depends("Problem_Type", "Unbounded_String")
+
+left_right("Problem_Type", "Unbounded_String")
+
+@enduml

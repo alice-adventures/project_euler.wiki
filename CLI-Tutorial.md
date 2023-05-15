@@ -5,7 +5,8 @@ width="250">
 # CLI Tutorial
 
 This tutorial shows how to implement a Problem solution using the
-`Project_Euler.CLI` interface.
+`Project_Euler.CLI` interface. It also include a brief introduction to OOP in
+Ada for those with OOP knowledge that are starting in Ada.
 
 ## Introduction to OOP in Ada
 
@@ -16,28 +17,29 @@ objects. These objects can be dynamically created and manipulated at runtime.
 Tags provide a means of classifying objects based on their type hierarchy,
 enabling polymorphism and inheritance.
 
-IInterfaces in Ada 2012 define a contract of operations that can be implemented
-by tagged types. This allows for interface-based programming and promotes code
+Interfaces in Ada  define a contract of operations that can be implemented by
+tagged types. This allows for interface-based programming and promotes code
 reuse and modularity. By defining operations in interfaces, multiple types can
 implement those operations, providing flexibility and extensibility.
 
-With tagged types and interfaces, Ada 2012 supports key features of
-object-oriented programming, such as encapsulation, polymorphism, inheritance,
-and modularity. This allows developers to write modular and reusable code,
-design flexible and extensible systems, and take advantage of object-oriented
-design principles in their Ada programs.
+With tagged types and interfaces, Ada supports key features of object-oriented
+programming, such as encapsulation, polymorphism, inheritance, and modularity.
+This allows developers to write modular and reusable code, design flexible and
+extensible systems, and take advantage of object-oriented design principles in
+their Ada programs.
 
 ## Overall Design of Project Euler
 
-From package diagram in Figure-1 we get the following concepts:
+From the package diagram in Figure-1:
 
   * The interface `Problem_Interface` contains the specification of subprograms
-    (procedures and functions) to implement.
+    (procedures and functions). For an Implementation to be compliant with the
+    interface it must implement all specified abstract subprograms, at least.
 
-  * Ada interfaces do not provide any implementations, so functions are abstract
+  * Ada interfaces cannot provide any implementation, so functions are abstract
     and procedures can be either abstract or null.
 
-  * Subprograms in cursive face are abstract, e.g. `Number : Natural` is an
+  * Subprograms in italic face are abstract, e.g. `Number : Natural` is an
     abstract function called `Number` that returns a `Natural` number. It is
     mandatory that types implementing thin interface provide an implementation
     of the function.
@@ -51,9 +53,26 @@ From package diagram in Figure-1 we get the following concepts:
    <img src="package-diagram-cli.png" width="90%"/>
    <br>
    <small><b>Figure-1</b>&nbsp; <i>Package diagram of Project_Euler</i></small>
+   <br>
 </p>
 
-Translates to
+With this design in mind, implementing a solution for a Project Euler problem in Alice using the CLI interface consist in giving an implementation that is compliant with the interface `Problem_Interface`.
+
+## Starting to Code
+
+Considering the smallest specification to implement, a Problem must be as shown
+in Figure-2.
+
+<p align="center">
+   <br>
+   <img src="package-diagram-problem.png" width="63.53%"/>
+   <br>
+   <small><b>Figure-2</b>&nbsp; <i>Package diagram of Problem_Type</i></small>
+   <br>
+</p>
+
+Package diagram in Figure-1 translates into Ada as (except minor details not
+show)
 
 ```ada
    package Project_Euler.CLI.Problems is
@@ -65,15 +84,39 @@ Translates to
       function Brief  (Problem : Problem_Interface) return String  is abstract;
 
       procedure Configure_Options (Problem : Problem_Interface;
-                                   Parser : in out Argument_Parser) is null;
-      procedure Parse_Options     (Problem : Problem_Interface;
-                                   Parser : in out Argument_Parser) is null;
+                                   Parser  : in out Argument_Parser) is null;
+
+      procedure Parse_Options (Problem : in out Problem_Interface;
+                               Parser  : Argument_Parser) is null;
 
       function Answer (Problem : Problem_Interface;
                        Notes   : in out Unbounded_String)
                return String is abstract;
 
    end Project_Euler.CLI.Problems;
+```
+
+Your package should be, approximately:
+
+```ada
+   with Ada.Strings.Unbounded;      use Ada.Strings.Unbounded;
+   with Project_Euler.CLI.Problems; use Project_Euler.CLI.Problems;
+
+   package Problem_0001 is
+
+      type Problem_Type is new Problem_Interface;
+
+      overriding function Number (Problem : Problem_Type) return Natural is (1);
+
+      overriding function Title (Problem : Problem_Type) return String is
+         ("Multiples of 3 or 5");
+
+      overriding function Brief (Problem : Problem_Type) return String is
+         ("Find the sum of all multiples of 3 or 5 below 1000.");
+
+      overriding function Answer
+
+   end Problem_0001;
 ```
 
 ---
