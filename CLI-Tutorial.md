@@ -82,7 +82,7 @@ Package diagram in Figure-1 translates into Ada as:
 
    end Project_Euler.CLI.Problems;
 ```
-<p align="center"><b>Listing-1</b>&nbsp; <i>project_euler-cli-problems.ads</i><br></p>
+<p align="center"><b>Listing-1</b>&nbsp; <i>project_euler-cli-problems.ads</i><br><br></p>
 
 With this design in mind, implementing a solution for a Project Euler problem in Alice using the CLI interface consist in giving an implementation that is compliant with the interface `Problem_Interface`.
 
@@ -126,7 +126,7 @@ Your package translated into Ada should be, approximately:
 
    end Problem_0001;
 ```
-<p align="center"><b>Listing-2</b>&nbsp; <i>problem_0001.ads</i><br></p>
+<p align="center"><b>Listing-2</b>&nbsp; <i>problem_0001.ads</i><br><br></p>
 
 ---
 ¹Aka *classes* in other OOP programming languages, like C++ or Java.
