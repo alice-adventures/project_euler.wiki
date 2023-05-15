@@ -40,7 +40,7 @@ Translates to
 ```ada
    package Project_Euler.CLI.Problems is
 
-      type Problem_Interface is limited interface with null record;
+      type Problem_Interface is limited interface;
 
       function Number (Problem : Problem_Interface) return Natural is abstract;
       function Title  (Problem : Problem_Interface) return String  is abstract;
