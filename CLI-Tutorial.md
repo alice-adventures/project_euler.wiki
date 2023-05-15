@@ -59,28 +59,28 @@ From the package diagram in Figure-1:
 Package diagram in Figure-1 translates into Ada as:
 
 ```ada
-   with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
-   with Parse_Args;            use Parse_Args;
+with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
+with Parse_Args;            use Parse_Args;
 
-   package Project_Euler.CLI.Problems is
+package Project_Euler.CLI.Problems is
 
-      type Problem_Interface is limited interface;
+   type Problem_Interface is limited interface;
 
-      function Number (Problem : Problem_Interface) return Natural is abstract;
-      function Title  (Problem : Problem_Interface) return String  is abstract;
-      function Brief  (Problem : Problem_Interface) return String  is abstract;
+   function Number (Problem : Problem_Interface) return Natural is abstract;
+   function Title  (Problem : Problem_Interface) return String  is abstract;
+   function Brief  (Problem : Problem_Interface) return String  is abstract;
 
-      procedure Configure_Options (Problem : Problem_Interface;
-                                   Parser  : in out Argument_Parser) is null;
+   procedure Configure_Options (Problem : Problem_Interface;
+                                Parser  : in out Argument_Parser) is null;
 
-      procedure Parse_Options (Problem : in out Problem_Interface;
-                               Parser  : Argument_Parser) is null;
+   procedure Parse_Options (Problem : in out Problem_Interface;
+                            Parser  : Argument_Parser) is null;
 
-      function Answer (Problem : Problem_Interface;
-                       Notes   : in out Unbounded_String)
-               return String is abstract;
+   function Answer (Problem : Problem_Interface;
+                    Notes   : in out Unbounded_String)
+            return String is abstract;
 
-   end Project_Euler.CLI.Problems;
+end Project_Euler.CLI.Problems;
 ```
 <p align="center"><b>Listing-1</b>&nbsp; <i>project_euler-cli-problems.ads</i><br><br></p>
 
@@ -107,55 +107,55 @@ shown in Figure-2.
 Your package specification translated into Ada should be, approximately:
 
 ```ada
-   with Ada.Strings.Unbounded;      use Ada.Strings.Unbounded;
-   with Project_Euler.CLI.Problems; use Project_Euler.CLI.Problems;
+with Ada.Strings.Unbounded;      use Ada.Strings.Unbounded;
+with Project_Euler.CLI.Problems; use Project_Euler.CLI.Problems;
 
-   package Problem_0001 is
+ package Problem_0001 is
 
-      type Problem_Type is new Problem_Interface;
+    type Problem_Type is new Problem_Interface;
 
-      overriding function Number (Problem : Problem_Type) return Natural is (1);
+    overriding function Number (Problem : Problem_Type) return Natural is (1);
 
-      overriding function Title (Problem : Problem_Type) return String is
-         ("Multiples of 3 or 5");
+    overriding function Title (Problem : Problem_Type) return String is
+      ("Multiples of 3 or 5");
 
-      overriding function Brief (Problem : Problem_Type) return String is
-         ("Find the sum of all multiples of 3 or 5 below 1000.");
+    overriding function Brief (Problem : Problem_Type) return String is
+      ("Find the sum of all multiples of 3 or 5 below 1000.");
 
-      overriding function Answer (Problem : Problem_Type;
-                                  Notes   : in out Unbounded_String)
-                          return String is abstract;
+    overriding function Answer (Problem : Problem_Type;
+                               Notes   : in out Unbounded_String)
+                       return String is abstract;
 
-   end Problem_0001;
+ end Problem_0001;
 ```
 <p align="center"><b>Listing-2</b>&nbsp; <i>problem_0001.ads</i><br><br></p>
 
 And the package body:
 
 ```ada
-   package body Problem_0001 is
+package body Problem_0001 is
 
-      overriding function Answer (Problem : Problem_Type;
-                                  Notes   : in out Unbounded_String)
-                          return String
-      is
-         Number      : Natural := 3;
-         Σ_Multiples : Natural := 0;
-      begin
+   overriding function Answer (Problem : Problem_Type;
+                                 Notes   : in out Unbounded_String)
+                       return String
+   is
+      Number      : Natural := 3;
+      Σ_Multiples : Natural := 0;
+   begin
 
-         loop
-            if Number mod 3 = 0 or else Number mod 5 = 0 then
-               Σ_Multiples := @ + Number;
-            end if;
+      loop
+         if Number mod 3 = 0 or else Number mod 5 = 0 then
+            Σ_Multiples := @ + Number;
+         end if;
 
-            exit when Number = 1_000;
-            Number := @ + 1;
-         end loop;
+         exit when Number = 1_000;
+         Number := @ + 1;
+      end loop;
 
-         return Σ_Multiples'Image;
-      end Answer;
+      return Σ_Multiples'Image;
+   end Answer;
 
-   end Problem_0001;
+end Problem_0001;
 ```
 <p align="center"><b>Listing-3</b>&nbsp; <i>problem_0001.adb</i><br><br></p>
 
