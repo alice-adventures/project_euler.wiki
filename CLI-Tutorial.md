@@ -96,7 +96,7 @@ can be flags, integer values or whatever option you need.
 Considering the smallest specification to implement, a `Problem_Type` must be as
 shown in Figure-2.
 
-<p align="center">
+<p align="center" class="text-small">
    <br>
    <img src="package-diagram-problem.png" width="63.53%"/>
    <br>
