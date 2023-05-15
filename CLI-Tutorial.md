@@ -49,7 +49,7 @@ From package diagram in Figure-1 we get the following concepts:
 <p align="center">
    <img src="package-diagram-cli.png" width="90%"/>
    <br>
-   <small><b>Figure-1</b>&nbsp; Package diagram of Project_Euler</i></small>
+   <small><b>Figure-1</b>&nbsp; <i>Package diagram of Project_Euler</i></small>
 </p>
 
 Translates to
